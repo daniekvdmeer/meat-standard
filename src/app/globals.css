@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+:root {
+  --charcoal: #1A1614;
+  --cream: #F2EAD9;
+  --bordeaux: #6B1318;
+  --brass: #B08147;
+  --linnen: #FAF6EE;
+  --roetzwart: #0F0C0A;
+  --roodrijp: #8B2A2F;
+}
+
+@theme inline {
+  --color-charcoal: var(--charcoal);
+  --color-cream: var(--cream);
+  --color-bordeaux: var(--bordeaux);
+  --color-brass: var(--brass);
+  --color-linnen: var(--linnen);
+  --color-roetzwart: var(--roetzwart);
+  --color-roodrijp: var(--roodrijp);
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains);
+}
+
+/* ─── Base ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography helpers ────────────────── */
+.section-label {
+  font-family: var(--font-jetbrains, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.section-heading {
+  font-family: var(--font-playfair, serif);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ─── Buttons ───────────────────────────── */
+.btn-primary {
+  display: inline-block;
+  background-color: var(--bordeaux);
+  color: var(--cream);
+  font-family: var(--font-manrope, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2.25rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: center;
+}
+.btn-primary:hover { background-color: var(--roodrijp); }
+.btn-primary:active { background-color: #4a0c10; }
+
+.btn-secondary {
+  display: inline-block;
+  background-color: var(--brass);
+  color: var(--charcoal);
+  font-family: var(--font-manrope, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2.25rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-align: center;
+}
+.btn-secondary:hover { background-color: #c4944f; }
+
+.btn-outline-light {
+  display: inline-block;
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-manrope, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2.25rem;
+  border: 1px solid rgba(242, 234, 217, 0.3);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  text-align: center;
+}
+.btn-outline-light:hover { border-color: rgba(242, 234, 217, 0.7); }
+
+.btn-outline-dark {
+  display: inline-block;
+  background: transparent;
+  color: var(--charcoal);
+  font-family: var(--font-manrope, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2.25rem;
+  border: 1px solid rgba(26, 22, 20, 0.25);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  text-align: center;
+}
+.btn-outline-dark:hover { border-color: rgba(26, 22, 20, 0.7); }
+
+/* ─── Product card ──────────────────────── */
+.product-card {
+  background-color: var(--linnen);
+  border: 1px solid rgba(26, 22, 20, 0.07);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
+  display: block;
+}
+.product-card:hover {
+  border-color: rgba(26, 22, 20, 0.18);
+  box-shadow: 0 8px 32px rgba(26, 22, 20, 0.1);
+  transform: translateY(-2px);
+}
+.card-image { overflow: hidden; }
+.card-image img { transition: transform 0.55s ease; }
+.product-card:hover .card-image img { transform: scale(1.07); }
+
+/* ─── Category tile ─────────────────────── */
+.category-tile {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background-color: var(--charcoal);
+}
+.category-tile img {
+  transition: transform 0.55s ease, opacity 0.3s ease;
+  opacity: 0.5;
+}
+.category-tile:hover img {
+  transform: scale(1.07);
+  opacity: 0.38;
+}
+.tile-line {
+  width: 1.5rem;
+  height: 1px;
+  background-color: var(--brass);
+  transition: width 0.35s ease;
+  margin-bottom: 0.75rem;
+}
+.category-tile:hover .tile-line { width: 3rem; }
+
+/* ─── Navigation ────────────────────────── */
+.nav-link {
+  color: rgba(242, 234, 217, 0.65);
+  font-family: var(--font-manrope, sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-link:hover { color: var(--cream); }
+
+.footer-link {
+  color: rgba(242, 234, 217, 0.45);
+  font-size: 0.875rem;
+  transition: color 0.2s ease;
+}
+.footer-link:hover { color: var(--cream); }
+
+/* ─── Form ──────────────────────────────── */
+.form-input {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid rgba(26, 22, 20, 0.18);
+  color: var(--charcoal);
+  padding: 0.875rem 1rem;
+  font-family: var(--font-manrope, sans-serif);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  appearance: none;
+  border-radius: 0;
+}
+.form-input:focus { border-color: var(--brass); }
+.form-input::placeholder { color: rgba(26, 22, 20, 0.3); }
+
+/* ─── Fade-in animation (JS-triggered) ──── */
+.fade-section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-section.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-section.delay-1 { transition-delay: 0.1s; }
+.fade-section.delay-2 { transition-delay: 0.2s; }
+.fade-section.delay-3 { transition-delay: 0.3s; }
+
+/* ─── Dividers ──────────────────────────── */
+.brand-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--brass), transparent);
+  opacity: 0.25;
+}
+
+/* ─── Trust bar ─────────────────────────── */
+.trust-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--brass);
+  flex-shrink: 0;
+}
+
+/* ─── Review card ───────────────────────── */
+.review-card {
+  background-color: var(--linnen);
+  border-left: 2px solid var(--brass);
+  padding: 1.75rem;
+}
+
+/* ─── Mobile menu ───────────────────────── */
+.mobile-nav-link {
+  display: block;
+  color: rgba(242, 234, 217, 0.65);
+  font-family: var(--font-manrope, sans-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid rgba(242, 234, 217, 0.06);
+  transition: color 0.2s ease;
+}
+.mobile-nav-link:hover { color: var(--cream); }
